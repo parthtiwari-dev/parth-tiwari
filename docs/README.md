@@ -1,5 +1,7 @@
 # docs
 
+**Active redesign, 2026-12-25:** read [REDESIGN_2026-12.md](REDESIGN_2026-12.md) first.
+
 ## Current checkpoint: 2026-09-23
 
 Phase 6 continues. The owner reviewed every world in the browser, approved MedRAG,
