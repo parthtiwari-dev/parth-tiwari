@@ -15,7 +15,6 @@
 - One line under the name on the opening screen: what is proven, and that Parth wants a full-time job. A busy visitor does not see either today.
 - Role, start date and moving. The resume says it (open to relocate, available immediately), the site does not.
 - `CONTACT_EMAIL` in Vercel. The Email link stays hidden until it is set.
-- The GitHub profile and this repository's own page still link to the old address.
 
 ## Later
 
