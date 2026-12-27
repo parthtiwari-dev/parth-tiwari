@@ -1,4 +1,4 @@
-import { LINKS, SITE } from '@/config/site';
+import { LINKS, SHARE_PICTURE, SITE } from '@/config/site';
 import type { Facts } from './project-facts';
 import { PROJECTS, type Project } from '@/data/projects';
 
@@ -10,6 +10,7 @@ const person = {
   '@id': ME,
   name: SITE.name,
   url: SITE.url,
+  image: `${SITE.url}${SHARE_PICTURE.url}`,
   jobTitle: 'AI engineer',
   description: SITE.description,
   address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },

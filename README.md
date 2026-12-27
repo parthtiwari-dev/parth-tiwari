@@ -18,6 +18,7 @@ npm run dev      # http://localhost:3000
 | `npm run build` | Builds the site the way Vercel does |
 | `npm run check -- --part morning` | Lives the first half of the day like a visitor. Also `--part evening` and `--phone` |
 | `npm run check:pages` | Checks every page, old link, search file, right click and the side panel |
+| `npm run check:edges` | The awkward moments: a turned phone, a failed file, no graphics card, less motion |
 | `npm run shots -- --at 6.6,41,119` | Takes pictures of the film at those seconds |
 | `npm run media` | Run after adding or removing a painting or a sound |
 

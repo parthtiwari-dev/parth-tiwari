@@ -1,8 +1,13 @@
 import openTall from '@/assets/paintings/openTall.webp';
 import openWide from '@/assets/paintings/openWide.webp';
+import petals from '@/assets/paintings/petals.webp';
 import { CHAT } from '@/film/script.js';
 import { SITE } from '@/config/site';
+import { LENGTH, PPS } from '@/film/scenes/shots.js';
 import { Film } from './Film';
+
+// Known before any script runs, so the page has its real length at once and links to #work land in the right place.
+const height = `calc(${Math.round(LENGTH * PPS)}px + 100vh)`;
 
 /** Everything the film writes into, as plain HTML. src/film/mount.js brings it to life. */
 export function FilmStage() {
@@ -10,12 +15,13 @@ export function FilmStage() {
     <Film>
       <link rel="preload" as="image" href={openWide.src} media="(min-aspect-ratio: 4/5)" fetchPriority="high" />
       <link rel="preload" as="image" href={openTall.src} media="(max-aspect-ratio: 4/5)" fetchPriority="high" />
+      <link rel="preload" as="image" href={petals.src} />
       <div className="load" role="status" aria-label="Loading">
         <i />
-        <b>0</b>
+        <b aria-hidden="true">0</b>
         <span>Loading the day</span>
       </div>
-      <section id="film" aria-label="On my way, a short film you scroll">
+      <section id="film" style={{ height }} aria-label="On my way, a short film you scroll">
         <div className="stage">
           <div className="intro">
             <h1>{SITE.name}</h1>
@@ -50,8 +56,8 @@ export function FilmStage() {
           <div className="phone" role="status" hidden />
           <div className="rows" />
           <div className="stop">
-            <h2 />
-            <p />
+            <p className="big" />
+            <p className="tell" />
             <p className="small" />
             <p className="go" />
           </div>

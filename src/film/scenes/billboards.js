@@ -21,13 +21,20 @@ export async function makeAds() {
     const g = c.getContext('2d');
     g.fillStyle = bg;
     g.fillRect(0, 0, W, H);
-    const text = (s, x, y, size, color, { w = 800, a = 'left', st = 'condensed', ls = -0.03 } = {}) => {
+    const text = (
+      s,
+      x,
+      y,
+      size,
+      color,
+      { w = 800, a = 'left', st = 'condensed', ls = -0.03, max = a === 'left' ? W - x - 20 : W - 40 } = {},
+    ) => {
       g.font = `${w} ${size}px Anek`;
       g.fontStretch = st;
       g.letterSpacing = size * ls + 'px';
       g.textAlign = a;
       g.fillStyle = color;
-      g.fillText(s, x, y);
+      g.fillText(s, x, y, max); // Safari may ignore fontStretch: then the text is squeezed instead of cut
     };
     fn(g, text);
     const l = g.createLinearGradient(0, 0, W, H);
@@ -114,7 +121,7 @@ export function parking(k) {
       g.letterSpacing = -0.02 * size + 'px';
       g.textAlign = 'left';
       g.fillStyle = c;
-      g.fillText(s, x, y);
+      g.fillText(s, x, y, 690 - x);
     };
   g.fillStyle = '#ffcf0a';
   g.fillRect(0, 0, W, H);

@@ -3,7 +3,11 @@
 ## Next
 
 1. **Review.** Parth goes through the whole film and the pages and says what stays, changes or goes.
-2. **Speed.** Measure on real phones and slow connections, then cut: fewer bytes before the first picture, smaller paintings where nobody sees the difference, less script.
+2. **Speed.** Measure on real phones, then cut:
+   - the roof draws every city light on its own, about 400 per frame; draw them together
+   - the highway and the ride are the next heaviest scenes
+   - paintings stay in the phone's graphics memory after their scene; let old ones go
+   - fewer bytes before the first picture
 3. **Project stories.** The side panel tells each project's story well. No separate world per project. The raw material is in the private archive.
 
 ## Later

@@ -63,7 +63,7 @@ export const PHONE = [
   ['desk', 2.6, 5.4, 'AI', ['Wrote a new fix']],
   ['desk', 5.85, 8.4, 'Tests', ['Still EDM. Go round again.']],
   ['desk', 9.9, 11.1, 'Tests', ['Every song is right now']],
-  ['desk', 11.2, 12.7, 'Waiting for a person', ['AI can write it. It can not ship it.']],
+  ['desk', 11.2, 12.7, 'Waiting for a person', ['AI can write it. It cannot ship it.']],
 ];
 export const FOUND = {
   title: 'Found it',

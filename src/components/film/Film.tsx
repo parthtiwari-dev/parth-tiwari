@@ -12,7 +12,7 @@ export function Film({ children }: { children: ReactNode }) {
   useEffect(() => {
     let stop: (() => void) | undefined;
     let left = false;
-    import('@/film/mount.js').then(({ mountFilm }) => {
+    const start = import('@/film/mount.js').then(({ mountFilm }) => {
       if (left || !root.current) return;
       stop = mountFilm({
         root: root.current,
@@ -22,6 +22,8 @@ export function Film({ children }: { children: ReactNode }) {
         panelOpen: () => !!document.querySelector('dialog[open]'),
       });
     });
+    // No film, for whatever reason: never leave the visitor in front of the loading screen.
+    start.catch(() => root.current?.classList.add('no-film'));
     return () => {
       left = true;
       stop?.();

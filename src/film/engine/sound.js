@@ -53,7 +53,7 @@ export function createSound() {
   try {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
   } catch {
-    return { toggle: () => false, thaw() {}, freeze() {}, at() {} };
+    return { toggle: () => false, tap() {}, thaw() {}, freeze() {}, at() {}, rest() {}, close() {} };
   }
   const out = ctx.createDynamicsCompressor();
   out.threshold.value = -14;
@@ -197,8 +197,9 @@ export function createSound() {
   decoded.then(() => {
     edmAt = ctx.currentTime;
   });
+  let away = false; // the visitor is below the film
   const seen = () => {
-    if (document.hidden) ctx.suspend();
+    if (document.hidden || away) ctx.suspend();
     else if (on) ctx.resume();
   };
   document.addEventListener('visibilitychange', seen);
@@ -207,6 +208,11 @@ export function createSound() {
     close() {
       document.removeEventListener('visibilitychange', seen);
       ctx.close().catch(() => {});
+    },
+    rest(now) {
+      if (now === away) return;
+      away = now;
+      seen();
     },
     toggle() {
       on = !on;

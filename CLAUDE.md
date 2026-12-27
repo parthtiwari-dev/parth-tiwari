@@ -18,7 +18,7 @@ Parth Tiwari's portfolio: a painted WebGL film in a Next.js site. Read `docs/REA
 ## Before you say it works
 
 1. `npm run build`, then `npm start`.
-2. `npm run check:pages`, and `npm run check` for both parts, on desktop and with `--phone`.
+2. `npm run check:pages`, `npm run check:edges`, and `npm run check` for both parts, on desktop and with `--phone`.
 3. If the film changed, take pictures with `npm run shots` and look at them. Passing checks have missed a missing painting before.
 
 If a change makes a document wrong, fix the document in the same commit.

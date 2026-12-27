@@ -5,58 +5,19 @@ import { parking } from './billboards.js';
 import SH from '../data/shards.json';
 import { machine, machineCam, FLY, SCREENS, PLACE as ROOM } from './machine.js';
 
-export const SHOTS = [
-  { id: 'open', len: 10.5 },
-  { id: 'step', len: 1.25 }, // his shoe lands in a puddle, and the next street lies in it
-  { id: 'mg', len: 8.6 }, // the launch screen on MG Road: BeatMind. It only stops if the visitor takes the song apart
-  { id: 'run', len: 2.9 },
-  { id: 'dosa', len: 7.6 },
-  { id: 'church', len: 4.4 },
-  { id: 'biscuit', len: 3.4 },
-  { id: 'cricket', len: 7.2 }, // the ball breaks the wall, his name falls down, the camera goes through the hole
-  { id: 'desk', len: 14.0 }, // the ball runs through the machine; morning turns into evening
-  { id: 'leave', len: 2.3 },
-  { id: 'ride', len: 8.8 }, // the visor opens onto the trees
-  { id: 'highway', len: 18.2 }, // one board at a time
-  { id: 'light', len: 13.6 }, // red light: the city waits for one yes
-  { id: 'fly', len: 7.4 }, // stuck, and the day turns into night
-  { id: 'roof', len: 10 }, // midnight
-];
-export const AT = {};
-let end = 0;
-for (const s of SHOTS) {
-  AT[s.id] = end;
-  s.at = end;
-  end += s.len;
-}
-export const LENGTH = end;
-export const OUT = 0,
-  TUN = 6.2; // the ride starts where the old underpass ended; TUN keeps its own clock running
-// How each scene hands over to the next: which way (see MIX_FS), seconds before and after the cut
-export const TR = {
-  mg: [1, 0.45, 1.15, [0.46, 0.24, 0.3, 1]],
-  run: [9, 0.55, 0.55],
-  dosa: [3, 0.55, 0.45, [0, 0.1, 0.05, -1]],
-  church: [4, 0.35, 0.65],
-  biscuit: [5, 0.3, 0.55],
-  cricket: [6, 0.3, 0.75],
-  leave: [7, 0.55, 0.15],
-  ride: [7.2, 0.1, 0.5],
-  highway: [3, 0.5, 0.4, [0, -0.08, 0.045, 1]],
-  light: [8, 0.9, 0.35, [0.5, 0.56, 0, 0]],
-  fly: [9, 1.0, 0.7],
-  roof: [10, 0.9, 1.0],
-};
-export const ASK = AT.dosa + 5.9; // the page waits here for the visitor to delete the line
-export const FREEZE = AT.light + 8.2,
-  HOLD = 9; // the world stops and waits for a yes; after HOLD seconds Parth says it
-export const shotAt = (T) => {
-  for (let i = SHOTS.length - 1; i >= 0; i--) if (T >= SHOTS[i].at) return SHOTS[i];
-  return SHOTS[0];
-};
+import { AT, ASK, FREEZE, HOLD, LENGTH, OUT, SHOTS, TR, TUN, shotAt } from './shots.js';
+export * from './shots.js';
 
 const sq = (v) => v * v,
   TAU = Math.PI * 2;
+const lastDrawn = new WeakMap();
+function due(what, now, at) {
+  // true when a live canvas should be drawn again: 30 times a second, or at once after a jump
+  const l = lastDrawn.get(what);
+  if (l && now >= l[0] && now - l[0] < 0.032 && Math.abs(at - l[1]) < 0.06) return false;
+  lastDrawn.set(what, [now, at]);
+  return true;
+}
 export function cover(env, pw, ph, fx, fy, zoom = 1) {
   // the part of a painting that fills the window, focus kept inside
   const k = Math.max(env.W / pw, env.H / ph) * zoom,
@@ -185,15 +146,14 @@ function day(id) {
         hop = Math.abs(Math.sin(now * 7.2)) * 9 * q,
         X = lerp(852, 1010, k * 0.4) + (v.x - v.w * 0.62 - 852) * e * 1.05,
         Y = lerp(330, 560, e);
-      if (!own)
-        P.img(
-          'uncle',
-          X - 1010 * q + (1 - e) * 158 * q,
-          Y - lerp(330, 480, e) * q - hop,
-          1672 * q,
-          (1672 * q * u.h) / u.w,
-          { haze: k ? 0 : 0.1 * (1.1 - q), lod: -0.3 },
-        );
+      P.img(
+        'uncle',
+        X - 1010 * q + (1 - e) * 158 * q,
+        Y - lerp(330, 480, e) * q - hop,
+        1672 * q,
+        (1672 * q * u.h) / u.w,
+        { haze: k ? 0 : 0.1 * (1.1 - q), lod: -0.3 },
+      );
     }
     if (id === 'run' || id === 'church') petals(P, v, now * (id === 'church' ? 0.6 : 1.6), 10, { size: 16 });
     const cut = cutIn(id, s, 0.085);
@@ -269,9 +229,9 @@ function mg(P, s, now, env) {
     go: [0, 0, 1, 1 - 0.26 * st],
   });
   if (st > 0) P.img('px', v.x, v.y, v.w, v.h, { tint: [0.03, 0.06, 0.22], a: 0.14 * st });
-  drawScreen(led, s, now, ps);
-  P.upload('led', led);
-  {
+  if (due(led, now, s + ps)) {
+    drawScreen(led, s, now, ps);
+    P.upload('led', led);
     const g = wet.getContext('2d');
     g.globalCompositeOperation = 'source-over';
     g.clearRect(0, 0, 320, 125);
@@ -632,7 +592,7 @@ function leave(P, s, now, env) {
     a: smooth(0.1, 0.8, s),
   });
   tail(P, 0, flick * 1.1);
-  P.end({ glow: 0.9, vignette: 0.5, black: smooth(3.15, 3.4, s) * 0.0 });
+  P.end({ glow: 0.9, vignette: 0.5 });
 }
 function tail(P, dx, k) {
   // his tail light
@@ -776,7 +736,6 @@ function ride(P, s0, now, env) {
     o = s - TUN,
     d = dist(s),
     ze = dist(TUN) - d,
-    inTun = false,
     sp = speedAt(s),
     [vx, hy, F, H] = GEO;
   const lift = smooth(1.2, 7.5, o),
@@ -786,20 +745,17 @@ function ride(P, s0, now, env) {
   v.y += Math.sin(now * 31) * 0.7 * sp + Math.sin(now * 17.3) * 0.5;
   P.begin(v);
   const ex = 1 + 0.5 * Math.exp(-o / 0.6);
-  const eve =
-    env.tall && P.tex.roadTall
-      ? { tex: 'roadTall', at: [557, 3.4, 1.78] }
-      : { tex: P.tex.chaseEve ? 'chaseEve' : 'chase' };
+  const eve = env.tall && P.tex.roadTall ? { tex: 'roadTall', at: [557, 3.4, 1.78] } : { tex: 'chaseEve' };
   P.back({
     ...eve,
     geo: GEO,
     go: [d, sp, 1 + 0.035 * smooth(0, 9, o), ex],
-    tun: inTun ? [ze, 5.0, 3.3, 0.85] : null,
-    road: [8.2, 1.9, inTun ? 0.35 : 0.92, 0.18 + 0.42 * sp],
-    verge: inTun ? 0 : 8.2,
-    life: [inTun ? 0 : 1.2, 640, now, 0],
+    tun: null,
+    road: [8.2, 1.9, 0.92, 0.18 + 0.42 * sp],
+    verge: 8.2,
+    life: [1.2, 640, now, 0],
   });
-  if (!inTun) {
+  {
     const list = [];
     for (const t of TREES) {
       const z = t.z + dist(TUN) - d;
@@ -849,13 +805,7 @@ function ride(P, s0, now, env) {
     }
   }
   // him
-  const L = inTun ? Math.exp(-sq(((((d / 8) % 1) - 0.5) * 8) / 2.1)) : 0,
-    day = inTun ? smooth(60, 4, ze) : 1;
-  const tint = [
-    lerp(lerp(0.17, 0.95, L), 1, day),
-    lerp(lerp(0.19, 0.72, L), 1, day),
-    lerp(lerp(0.27, 0.46, L), 1, day),
-  ];
+  const tint = [1, 1, 1];
   const wv = weave(o),
     lean = Math.sin(now * 1.7) * 0.7,
     y = RIDER.y + Math.sin(now * 23) * 0.9 * sp,
@@ -866,10 +816,10 @@ function ride(P, s0, now, env) {
       (env.tall && P.tex.dogRun ? 44 * smooth(0.6, 1.8, o) * (1 - smooth(6.4, 7.6, o)) : 0) +
       (env.tall ? 30 : 120) * (smooth(5.5, 7.1, o) - smooth(2.4, 4.0, o));
   const [tx, ty] = rider(P, x, y, wv, { tint, rot: lean, phase: -now * 1.4, sway: [0.006, 0.003, 3.2, now * 1.1] }),
-    tk = inTun ? 0.9 : 0.28;
+    tk = 0.28;
   glow(P, tx, ty, 92, [1, 0.1, 0.05], 0.55 * tk);
   glow(P, tx, ty, 26, [1, 0.35, 0.22], 0.9 * tk);
-  spray(P, x, y, now, sp * (inTun ? 0.5 : 1), tint);
+  spray(P, x, y, now, sp, tint);
   if (o > 0.8 && o < 7.2 && P.tex.dogRun) {
     // the dog from this morning: catches up, looks at him, gives up
     const come = 1 - smooth(0.8, 2.0, o),
@@ -884,8 +834,7 @@ function ride(P, s0, now, env) {
     else if (o > 5.3) P.stand('dogPose', X, Y - 5 * Math.abs(Math.sin(now * 8)), h * 1.05, strip1(1, 3));
     else dogRuns(P, X, Y, h, now);
   }
-  if (!inTun) petals(P, v, now * 2.2, 34, { size: 22, wind: -10, fall: 90, near: 0.22 });
-  const near = inTun ? smooth(34, 0, ze) : 0;
+  petals(P, v, now * 2.2, 34, { size: 22, wind: -10, fall: 90, near: 0.22 });
   const dog = P.tex.dogRun ? smooth(0.8, 1.6, o) * (1 - smooth(6.4, 7.2, o)) : 0;
   P.end({
     keep: [
@@ -894,12 +843,12 @@ function ride(P, s0, now, env) {
       (150 + 120 * dog) / v.w,
       (RIDER.h * 0.56) / v.h,
     ],
-    zoomBlur: inTun ? 0.12 + 0.12 * sp : 0.045 * sp + 0.3 * Math.exp(-Math.max(o, 0) / 0.4),
+    zoomBlur: 0.045 * sp + 0.3 * Math.exp(-Math.max(o, 0) / 0.4),
     vpx: (vx - v.x) / v.w,
     vpy: 1 - (hy - v.y) / v.h,
     white: 0.16 * Math.exp(-Math.max(o, 0) / 0.5),
-    glow: inTun ? 0.8 : 0.5,
-    vignette: inTun ? 0.45 : 0.2,
+    glow: 0.5,
+    vignette: 0.2,
   });
 }
 const DROPS = Array.from({ length: 46 }, () => ({ a: R(), b: R(), c: R(), d: R() }));
@@ -1030,7 +979,7 @@ function highway(P, s, now, env) {
     bob = Math.sin(now * 19) * 0.8;
   v.y += bob * 0.4;
   P.begin(v);
-  const sky = env.tall && P.tex.skyTall ? 'skyTall' : P.tex.skyEve ? 'skyEve' : 'sky',
+  const sky = env.tall && P.tex.skyTall ? 'skyTall' : 'skyEve',
     st = P.tex[sky] || { w: 1664, h: 936 },
     sh = Math.max(v.h, (v.w * st.h) / st.w) * 1.16,
     sw = (sh * st.w) / st.h; // sky covers the window and barely moves
@@ -1047,7 +996,7 @@ function highway(P, s, now, env) {
   strip(P, 'city', 318, 250, d * 0.035, v, { lod: 0 });
   strip(P, 'treetops', 402, 220, d * 0.16, v, { sway: [0.0016, 0.006, 3, now * 0.08] });
   const seen = [...BOARDS].sort((a, b) => a.z - b.z);
-  if (s > 5.6 && s < 10.6) P.upload('ad-arrivo', parking(s - 7.4));
+  if (s > 5.6 && s < 10.6 && due(BOARDS, now, s)) P.upload('ad-arrivo', parking(s - 7.4));
   for (const b of seen) {
     b.t = P.tex.billboard;
     const r = boardRect(b, s, v);
@@ -1155,12 +1104,12 @@ export function lightState(T, env) {
   // world seconds stop at the freeze and go on after the horn
   const fz = T >= FREEZE,
     honk = env.honk,
-    since = honk ? env.now - honk : -1;
+    since = honk ? env.clock - honk : -1;
   return {
     frozen: fz && (!honk || since < 0),
     since,
     world: T - AT.light,
-    held: fz && !honk ? env.now - env.froze : 0,
+    held: fz && !honk ? env.clock - env.froze : 0,
   };
 }
 const CLOSE = [
@@ -1223,10 +1172,11 @@ function visorPhone(P, s, L, now, env) {
   const q = lerp(215, -170, k),
     cx = 556.5 + q,
     cy = 1047.5 - 24 * sq(q / 215);
-  P.img('glassCarTall', cx - c.w / 2, cy - c.h / 2, c.w, c.h, {
-    rot: (-q / 215) * 6,
-    a: smooth(232, 196, Math.abs(q)),
-  });
+  if (c)
+    P.img('glassCarTall', cx - c.w / 2, cy - c.h / 2, c.w, c.h, {
+      rot: (-q / 215) * 6,
+      a: smooth(232, 196, Math.abs(q)),
+    });
   glow(P, cx, cy + 22, 110, [1, 0.08, 0.05], 0.2);
   petals(P, v, now, 8, { size: 24, wind: -24, fall: 44, near: 0.6 });
   P.end({ glow: 0.7, vignette: 0.28, white: 0.22 * Math.exp(-s / 0.05) });
@@ -1394,7 +1344,6 @@ function light(P, s, now, env) {
     vignette: 0.2 + 0.16 * fz,
     white: 0.5 * Math.exp(-s / 0.06),
     exposure: st.frozen ? 1 - 0.06 * smooth(0, 2, st.held) : 1,
-    black: env.honk ? smooth(13.4, 15.6, after) * 0.0 : 0,
   });
 }
 function redCar(w, tall) {

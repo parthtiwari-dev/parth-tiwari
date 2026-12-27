@@ -75,6 +75,7 @@ try {
         };
       }, sel);
     ok(`${name}: no menu on the film`, (await menu('.stage')).shown === false);
+    await p.evaluate(() => __omw.play(false)); // hold the film still, or the page keeps moving under the test
     const card = p.locator('[data-project=medrag]');
     await card.scrollIntoViewIfNeeded();
     await p.waitForTimeout(400);

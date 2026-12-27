@@ -68,7 +68,7 @@ try {
     for (const h of ['The log lied.', '24 days.']) {
       await p.locator('.goon').click();
       await wait(3400);
-      ok('step: ' + h, (await p.evaluate(() => document.querySelector('.stop h2').textContent)) === h);
+      ok('step: ' + h, (await p.evaluate(() => document.querySelector('.stop .big').textContent)) === h);
     }
     await p.locator('.goon').click();
     await p.evaluate(() => __omw.play(true));

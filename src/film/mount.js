@@ -6,6 +6,7 @@ import {
   LENGTH,
   OUT,
   FREEZE,
+  PPS,
   HOLD,
   TR,
   BOARDS,
@@ -38,8 +39,7 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
       if (h !== undefined) e.innerHTML = h;
       return e;
     };
-  const PPS = 92,
-    still = matchMedia('(prefers-reduced-motion: reduce)').matches; // page pixels per second of film
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; // page pixels per second of film
   const gone = new AbortController(),
     life = { signal: gone.signal };
   let dead = false,
@@ -62,7 +62,6 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
     };
   canvas.setAttribute('aria-hidden', 'true');
   stage.prepend(canvas);
-  film.style.height = `calc(${Math.round(LENGTH * PPS)}px + 100vh)`;
 
   // ---- words
   const chat = $('.chat'),
@@ -230,6 +229,7 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
   const bars = (n, f) =>
     `<span class="wave" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="height:${Math.round(f(i))}%;animation-delay:${-((i * 137) % 900)}ms"></i>`).join('')}</span>`;
   const card2 = (t, lines) => `<b>${t}</b>${lines.map((l) => `<span>${l}</span>`).join('')}`;
+  let said = ''; // what the phone shows now
   function phoneWords(T, id, s, held, after) {
     // his phone, bottom right. Two of its messages are questions to the visitor
     let h = '',
@@ -244,7 +244,7 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
       h = `<b>${SHIP.title}</b><span>${SHIP.ask}</span><div class="ab"><p class="was"><span>${SHIP.was[0]}</span>${bars(16, (i) => 30 + 65 * Math.abs(Math.sin(i * 2.1)))}<b>${SHIP.was[1]}</b></p><p class="now"><span>${SHIP.now[0]}</span>${bars(16, (i) => 18 + 16 * Math.sin(i * 0.55) + 8)}<b>${SHIP.now[1]}</b></p></div><button type="button" data-ship>${SHIP.tap}</button>`;
     } else if (id === 'light' && after > 0.3 && after < 2.1)
       h = card2(env.by === 'you' ? SHIP.you : SHIP.me, [SHIP.next]);
-    if (h !== (cache.get(phone)?.src || '')) {
+    if (h !== said) {
       if (h) {
         phone.innerHTML = h;
         phone.className = 'phone in ' + big;
@@ -253,8 +253,7 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
         void phone.offsetWidth;
         phone.style.animation = '';
       }
-      put(phone, 'src', h);
-      cache.get(phone).src = h;
+      said = h;
     }
     put(phone, 'hidden', !h);
     put(phone, '.low', id === 'open' || id === 'dosa');
@@ -365,6 +364,7 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
     pos = scrollY;
   };
   playB.onclick = () => play(!playing);
+  addEventListener('keydown', (e) => e.key === 'Tab' && play(false), life); // nothing may run away from the keyboard
   let P = null,
     T = 0,
     pos = 0,
@@ -375,7 +375,6 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
     ready = false,
     seek = null,
     touching = false,
-    paused = false,
     fps = [],
     sound = null;
   const top0 = () => film.offsetTop,
@@ -421,16 +420,23 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
     if (e.target.closest('[data-hear]')) hear();
   });
 
-  let turn = null; // set once everything is here: fetches the other set of paintings when the screen is turned
+  // Only the paintings for this shape of screen are loaded. When the screen turns, the film keeps the old ones until the
+  // other set is here, and that waits until the first set is complete.
+  let turn = null,
+    turning = null,
+    loaded = null; // 'tall' or 'wide' once loading has begun
   function fit() {
     env.W = stage.clientWidth;
     env.H = stage.clientHeight;
     const t = env.W / env.H < 0.8;
-    if (turn && t !== env.tall)
-      turn(t).then(() => {
-        env.tall = env.W / env.H < 0.8;
+    if (loaded === null) env.tall = t;
+    else if (t !== env.tall && turn && !turning) {
+      turning = turn(t).then(() => {
+        env.tall = t;
+        turning = null;
+        fit(); // the screen may have turned back in the meantime
       });
-    else env.tall = t;
+    }
     P?.resize(env.W, env.H, Math.min(devicePixelRatio || 1, 2));
   }
   addEventListener(
@@ -478,7 +484,6 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
     if (
       playing &&
       !touching &&
-      !paused &&
       seek === null &&
       !panelOpen() &&
       !held &&
@@ -500,7 +505,9 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
     )
       honk();
     put(bar, '.solid', scrollY > top0() + LENGTH * PPS + env.H * 0.8);
-    if (scrollY > top0() + LENGTH * PPS + env.H) return; // the film is off screen
+    const away = scrollY > top0() + LENGTH * PPS + env.H; // the film is off screen
+    sound?.rest(away);
+    if (away) return;
     let want = seek ?? Math.min(target(), limit);
     if (env.peel && seek === null) want = clamp(T, AT.mg + 1, AT.mg + 8);
     if (seek === null && !env.honk) want = Math.min(want, FREEZE);
@@ -520,7 +527,8 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
     }
     const shot = shotAt(T),
       s = T - shot.at;
-    env.now = still ? 0 : now;
+    env.now = still ? 0 : now; // what moves by itself stands still for visitors who asked for less motion
+    env.clock = now;
     sound?.at(T, shot.id, s, { held: T >= FREEZE && !env.honk, dt });
     const c0 = performance.now();
     paint(P, T, now, env);
@@ -558,11 +566,11 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
     ready = false;
     document.documentElement.dataset.failed = '1';
     canvas.hidden = true;
-    stage.style.background = `#0d1a3a url("${textures[env.tall ? 'openTall' : 'openWide']}") center/cover`;
+    stage.style.background = `#0d1a3a url("${textures[innerWidth / innerHeight < 0.8 ? 'openTall' : 'openWide']}") center/cover`;
     film.style.height = '100vh';
     film.style.height = '100svh';
     intro.classList.remove('off');
-    for (const x of [stack, digits, say, chat, stopEl, rowsEl, goOn, phone, spotsEl]) x.hidden = true;
+    for (const x of [stack, digits, say, chat, stopEl, rowsEl, goOn, phone, spotsEl, $('.foot')]) x.hidden = true;
     five.style.opacity = title.style.opacity = 0;
     $('.load').classList.add('done');
   }
@@ -572,8 +580,9 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
     new Promise((ok, no) => {
       const i = new Image();
       i.decoding = 'async';
-      i.onload = () => ok(i);
-      i.onerror = no;
+      const late = setTimeout(() => no(new Error('too slow')), 30000);
+      i.onload = () => (clearTimeout(late), ok(i));
+      i.onerror = (e) => (clearTimeout(late), no(e));
       i.src = u;
     });
   function extras() {
@@ -605,50 +614,6 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
         g.fillRect(0, 0, 4, 4);
       }),
     );
-    P.upload(
-      'post',
-      c(64, 16, (g) => {
-        const r = g.createLinearGradient(0, 0, 64, 0);
-        r.addColorStop(0, 'rgba(40,48,66,0)');
-        r.addColorStop(0.35, 'rgba(40,48,66,.95)');
-        r.addColorStop(0.6, 'rgba(120,132,150,.95)');
-        r.addColorStop(1, 'rgba(40,48,66,0)');
-        g.fillStyle = r;
-        g.fillRect(0, 0, 64, 16);
-      }),
-    );
-    P.upload(
-      'bird',
-      c(512, 96, (g) => {
-        [-26, -8, 14, 2].forEach((u, i) => {
-          const x = i * 128 + 64,
-            y = 50;
-          g.fillStyle = '#5d6b84';
-          g.beginPath();
-          g.ellipse(x, y, 25, 8, 0.08, 0, 7);
-          g.fill();
-          g.beginPath();
-          g.arc(x - 25, y - 5, 6.5, 0, 7);
-          g.fill();
-          g.beginPath();
-          g.moveTo(x + 20, y);
-          g.lineTo(x + 40, y - 3);
-          g.lineTo(x + 39, y + 7);
-          g.fill();
-          for (const [d, c2] of [
-            [-1, '#8d9bb4'],
-            [1, '#74829c'],
-          ]) {
-            g.fillStyle = c2;
-            g.beginPath();
-            g.moveTo(x - 9, y - 3);
-            g.quadraticCurveTo(x + d * 4, y + u * 1.4, x + 12 + d * 5, y + u * 1.55);
-            g.quadraticCurveTo(x + 13, y + u * 0.5, x + 13, y);
-            g.fill();
-          }
-        });
-      }),
-    );
   }
   const NEED = {
     open: 'openWide openTall petals kite',
@@ -671,11 +636,13 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
   };
   async function start() {
     $('.load').classList.remove('done');
+    if (scrollY >= top0() + LENGTH * PPS) $('.load').classList.add('done'); // came for the work, not for the film
     const load = $('.load'),
       num = $('.load b'),
       WIDE = /Wide$|^(run|dosa|church|biscuit|lane|laneFront|desk|chaseEve|skyEve|heart|visor|glassCar)$/,
       TALL = /Tall/,
-      wrong = innerWidth / innerHeight < 0.8 ? WIDE : TALL,
+      tallNow = innerWidth / innerHeight < 0.8,
+      wrong = tallNow ? WIDE : TALL,
       listed = new Set(Object.values(NEED).join(' ').split(' ')),
       strips = new Set(['city', 'treetops', 'deck']),
       c0 = performance.now();
@@ -685,11 +652,11 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
         (NEED[id] === '*' ? Object.keys(textures).filter((n) => !listed.has(n)) : NEED[id].split(' ')).filter(
           (n) => textures[n] && !wrong.test(n),
         ),
-      first = [...of('open'), ...of('step')],
+      first = of('open'),
       all = first.length + 2;
     const tick = () => {
       const real = (done / all) * 100,
-        floor = Math.min(100, (performance.now() - c0) / (still ? 2 : 14));
+        floor = Math.min(100, (performance.now() - c0) / (still ? 2 : 9));
       shown = Math.min(100, Math.max(shown, Math.min(real, floor)));
       num.textContent = Math.floor(shown);
       load.style.setProperty('--p', (shown / 100).toFixed(3));
@@ -697,10 +664,21 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
       if (shown < 100) requestAnimationFrame(tick);
       else open();
     };
+    const coming = new Map(); // downloads that have started; a few at a time, in the order of the film
+    const ask = (names) => {
+      for (const n of names) {
+        if (coming.size >= 4) return;
+        if (coming.has(n) || P?.tex[n]) continue;
+        const p = image(textures[n]);
+        p.catch(() => {}); // put1 looks at it
+        coming.set(n, p);
+      }
+    };
     const put1 = async (n) => {
       if (dead) return;
       try {
-        const im = await image(textures[n]);
+        const im = await (coming.get(n) || image(textures[n])).catch(() => image(textures[n])); // one more try
+        coming.delete(n);
         if (dead) return;
         P.upload(n, im, strips.has(n) ? { wrap: P.MIRROR } : {});
         if (sizes[n]?.[2]) P.tex[n].cells = sizes[n][2];
@@ -708,26 +686,30 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
         console.warn('missing', n);
       }
     };
+    ask(first);
     requestAnimationFrame(tick);
+    document.fonts.load('400 40px TiroK', 'ಬ').catch(() => {}); // for the title in Kannada, a minute from now
     await Promise.all([
       document.fonts.load('800 80px Anek'),
       document.fonts.load('600 80px Anek'),
       document.fonts.load('400 80px Tiro'),
-      document.fonts.load('400 40px TiroK', 'ಬ'),
     ]).catch(() => {});
     done++;
     if (dead) return;
     P = createPainter(canvas);
     fit();
+    env.tall = tallNow; // the shape of screen whose paintings are on their way
+    loaded = tallNow ? 'tall' : 'wide';
     extras();
     done++;
     Object.assign(FACE, { x0: 0.0227, y0: 0.074, x1: 0.9773, y1: 0.4926 });
-    limit = AT.mg - TR.mg[1];
+    limit = AT.step;
     for (const n of first) {
       await put1(n);
       done++;
     }
-    for (let i = 2; i < SHOTS.length; i++) {
+    const queue = SHOTS.slice(1).flatMap((x) => of(x.id));
+    for (let i = 1; i < SHOTS.length; i++) {
       // in the order of the film; the film never runs ahead of what is here
       const id = SHOTS[i].id;
       if (id === 'highway' || id === 'roof') {
@@ -736,6 +718,7 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
       }
       for (const n of of(id)) {
         if (dead) return;
+        ask(queue.slice(queue.indexOf(n)));
         await put1(n);
         if (ready) await new Promise((r) => setTimeout(r, 12));
       }
@@ -749,6 +732,7 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
     if (dead) return;
     document.documentElement.dataset.all = '1';
     function open() {
+      if (dead || document.documentElement.dataset.failed) return;
       ready = true;
       prev = performance.now() / 1000;
       T = Math.min(target(), limit);
@@ -802,7 +786,7 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
     dead = true;
     gone.abort();
     cancelAnimationFrame(raf);
-    sound?.close?.();
+    sound?.close();
     delete window.__omw;
     for (const k of ['ready', 'all', 'failed']) delete document.documentElement.dataset[k];
     canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext();

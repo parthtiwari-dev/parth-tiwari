@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preload" as="font" type="font/woff2" href="/fonts/tiro-latin.woff2" crossOrigin="anonymous" />
         <link rel="preload" as="font" type="font/woff2" href="/fonts/anek-latin.woff2" crossOrigin="anonymous" />
         <noscript>
-          <style>{'.load{display:none}.msg{opacity:1;transform:none}'}</style>
+          <style>{'.load{display:none}.msg{opacity:1;transform:none}#film{height:100svh!important}'}</style>
         </noscript>
         {children}
       </body>

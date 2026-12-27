@@ -8,7 +8,7 @@ export const SITE = {
   line: 'I build things for fun, for money, and out of laziness.',
   title: 'Parth Tiwari, AI engineer in Bengaluru',
   description:
-    'Parth Tiwari is an AI engineer in Bengaluru who builds and ships whole AI products, like BeatMind, Vivid and Arrivo. Watch one day in Bangalore: one bug, one launch at midnight.',
+    'Parth Tiwari is an AI engineer in Bengaluru who builds whole products, like BeatMind, Vivid and Arrivo, and wants a full-time job with one team.',
 } as const;
 
 export const LINKS = {

@@ -101,13 +101,27 @@
 }
 .street {
   margin-top: clamp(60px, 10vh, 110px);
-  background: var(--wide) 50% 100% / cover no-repeat;
+  position: relative;
   aspect-ratio: 1672/941;
   max-height: 100vh;
   width: 100%;
   -webkit-mask: linear-gradient(transparent, #000 16%);
   mask: linear-gradient(transparent, #000 16%);
   padding-top: clamp(70px, 9vw, 150px);
+}
+.street > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.street > .wrap {
+  position: relative;
+}
+.street .at-tall {
+  display: none;
 }
 .end {
   display: flex;
@@ -148,8 +162,13 @@
   .note {
     font-size: 23px;
   }
+  .street .at-wide {
+    display: none;
+  }
+  .street .at-tall {
+    display: block;
+  }
   .street {
-    background-image: var(--tall);
     aspect-ratio: 941/1672;
     max-height: none;
     padding-top: 24vw;

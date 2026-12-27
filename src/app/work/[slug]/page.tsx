@@ -8,7 +8,7 @@ import { Footer } from '@/components/layout/Footer';
 import { factsOf } from '@/lib/project-facts';
 import { PROJECTS, bySlug } from '@/data/projects';
 import { projectSchema } from '@/lib/schema';
-import { SHARE_PICTURE } from '@/config/site';
+import { SHARE_PICTURE, SITE } from '@/config/site';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,13 +20,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = bySlug(slug);
   if (!p) return {};
-  const description = factsOf(slug)?.summary ?? p.line;
+  const description = p.line.length > 90 ? p.line : `${p.line} Built by ${SITE.name}, AI engineer in Bengaluru.`;
+  const title = `${p.name}: ${p.kind}`;
   const url = `/work/${slug}`;
   return {
-    title: p.name,
+    title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: 'article', title: p.name, description, url, images: [SHARE_PICTURE] },
+    openGraph: {
+      type: 'article',
+      siteName: SITE.name,
+      locale: 'en_IN',
+      title,
+      description,
+      url,
+      images: [SHARE_PICTURE],
+    },
   };
 }
 

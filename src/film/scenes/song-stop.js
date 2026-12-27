@@ -63,7 +63,7 @@ export function drawScreen(c, live, now, ps) {
       g.letterSpacing = (o.ls ?? -0.03) * z + 'px';
       g.textAlign = o.a || 'left';
       g.fillStyle = col;
-      g.fillText(t, x, y);
+      g.fillText(t, x, y, o.max || W - 40);
     };
   g.globalAlpha = 1;
   g.fillStyle = '#070912';

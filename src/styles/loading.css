@@ -50,3 +50,9 @@
   opacity: 0;
   visibility: hidden;
 }
+.no-film .load {
+  display: none;
+}
+.no-film #film {
+  height: 100svh !important;
+}
