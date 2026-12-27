@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { LINKS } from './src/config/site';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -31,7 +32,8 @@ const nextConfig: NextConfig = {
       to('/about', '/#work'),
       to('/hire', '/#work'),
       to('/notes', '/#work'),
-      to('/resume', '/resume/Parth_Tiwari_Resume_B.pdf'),
+      // Not permanent: browsers would remember it even if the resume moved.
+      { source: '/resume/:file*', destination: LINKS.resume, permanent: false },
       to('/rss.xml', '/'),
     ];
   },

@@ -16,7 +16,8 @@ export const LINKS = {
   whatsapp: 'https://wa.me/917000181882',
   linkedin: 'https://linkedin.com/in/parth-tiwar1',
   github: 'https://github.com/parthtiwari-dev',
-  resume: '/resume/Parth_Tiwari_Resume_B.pdf',
+  // Parth's shared file in Google Drive. "Manage versions" there updates it for everyone; no copy lives in this repository.
+  resume: 'https://drive.google.com/file/d/1HAKhm3y962sfgct2PYMKgQmlUd8NAXRR/view',
 } as const;
 
 /** Shown when a link to the site is shared. The file is src/app/opengraph-image.jpg */

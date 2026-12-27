@@ -28,7 +28,7 @@ Parth joined Stick and Dot as an intern in March 2026 and was leading its AI mus
 - WhatsApp: ${LINKS.whatsapp}
 - LinkedIn: ${LINKS.linkedin}
 - GitHub: ${LINKS.github}
-- Resume: ${SITE.url}${LINKS.resume}
+- Resume: ${LINKS.resume}
 
 ${groups.join('\n\n')}
 `;

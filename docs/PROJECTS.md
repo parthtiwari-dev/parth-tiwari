@@ -25,7 +25,7 @@ The reason next to each project still has to be confirmed by Parth.
 1. **The card**, in `src/data/projects.ts`: one line, what broke, what was done, one number.
 2. **The longer facts**, in `content/projects/<slug>.json`: what it is, the problem, how it works and what it is built with. They were checked against the projects' own repositories in August and September 2026.
 
-Decisions, failures and raw measurements for the coming project stories are kept in Parth's private archive, because some of them describe live products.
+The longest version of ten projects, with decisions, failures and measurements, was public on the first site and is still in this repository's history. `git show 635f271:<path>` prints a file; look in `src/content/work`, `claims` and `notes`. Check a number again before using it.
 
 ## Rules for numbers
 

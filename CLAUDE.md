@@ -1,6 +1,6 @@
 # Working on this repository
 
-Parth Tiwari's portfolio: a painted WebGL film in a Next.js site. Read `docs/README.md` first, then the document for the part you touch.
+Parth Tiwari's portfolio: a painted WebGL film in a Next.js site. Read `docs/README.md` and `docs/WORKING.md` first, then the document for the part you touch.
 
 @AGENTS.md
 

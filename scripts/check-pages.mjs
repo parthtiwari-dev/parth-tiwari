@@ -42,13 +42,27 @@ for (const [from, to] of [
   ['/work', '/#work'],
   ['/work/medrag/world', '/work/medrag'],
   ['/about', '/#work'],
-  ['/resume', '/resume/Parth_Tiwari_Resume_B.pdf'],
 ]) {
   const r = await get(from);
   ok(`old link ${from}`, r.status === 308 && r.headers.get('location')?.endsWith(to), r.headers.get('location'));
 }
-for (const f of ['/robots.txt', '/llms.txt', '/manifest.webmanifest', '/icon.png', '/resume/Parth_Tiwari_Resume_B.pdf'])
+for (const f of ['/robots.txt', '/llms.txt', '/manifest.webmanifest', '/icon.png'])
   ok(f, (await get(f)).status === 200);
+const resume = /href="(https:\/\/drive\.google\.com\/file\/d\/[^"]+)"/.exec(await (await get('/')).text())?.[1];
+for (const from of ['/resume', '/resume/Parth_Tiwari_Resume_B.pdf']) {
+  const r = await get(from);
+  ok(
+    `${from} opens the shared resume`,
+    !!resume && r.status === 307 && r.headers.get('location') === resume,
+    r.headers.get('location'),
+  );
+}
+const drive = await fetch(`https://drive.google.com/uc?export=download&id=${resume?.split('/')[5]}`);
+ok(
+  'anyone can open the resume',
+  drive.ok && /pdf|octet/.test(drive.headers.get('content-type')),
+  drive.headers.get('content-type'),
+);
 ok('a wrong address says 404', (await get('/nothing-here')).status === 404);
 ok('an unknown project says 404', (await get('/work/nothing-here')).status === 404);
 

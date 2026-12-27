@@ -5,7 +5,7 @@ Parth Tiwari, AI engineer in Bengaluru, India.
 - **Now:** Stick and Dot, on a contract. Joined as an intern in March 2026, and by July was leading its AI music product, BeatMind.
 - **Looking for:** a full-time job with one team, building something big.
 - **Before:** Post Graduate Program in Data Science, Great Learning, Bengaluru (July 2025 to February 2026). B.Tech in Computer Science, AI and machine learning, IPS Academy, Indore (July 2021 to June 2025).
-- **Contact:** [book a call](https://cal.com/parth-tiwari), [WhatsApp](https://wa.me/917000181882), [LinkedIn](https://linkedin.com/in/parth-tiwar1), [GitHub](https://github.com/parthtiwari-dev), [resume](../public/resume/Parth_Tiwari_Resume_B.pdf).
+- **Contact:** [book a call](https://cal.com/parth-tiwari), [WhatsApp](https://wa.me/917000181882), [LinkedIn](https://linkedin.com/in/parth-tiwar1), [GitHub](https://github.com/parthtiwari-dev), [resume](https://drive.google.com/file/d/1HAKhm3y962sfgct2PYMKgQmlUd8NAXRR/view).
 
 ## The one idea
 
