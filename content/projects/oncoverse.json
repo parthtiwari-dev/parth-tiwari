@@ -1,0 +1,27 @@
+{
+  "title": "OncoVerse",
+  "status": "in-progress",
+  "started": "2026-05",
+  "summary": "A cancer education atlas that makes anatomy and disease progression visible while keeping every explanation inside a source boundary.",
+  "whatItIs": [
+    "OncoVerse is an educational atlas for patients, families, students, and educators.",
+    "It connects anatomy and plain-language explanations to source-backed content rather than offering diagnosis or treatment advice."
+  ],
+  "problem": [
+    "Immersive health graphics can make thin content feel authoritative.",
+    "The product needs to show what is sourced, what is incomplete, and what still needs medical review without letting visual polish erase those boundaries."
+  ],
+  "architecture": {
+    "decision": "Treat content status and medical review as data that controls what the atlas may reveal.",
+    "paragraphs": [
+      "Each directory entry carries structured content, source references, completion state, and review state.",
+      "The visual layer must read those fields directly so incomplete or unreviewed material cannot accidentally look finished."
+    ]
+  },
+  "stack": [
+    "TypeScript",
+    "structured medical content",
+    "3D research",
+    "source metadata"
+  ]
+}

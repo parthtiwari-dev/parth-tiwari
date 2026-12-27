@@ -1,0 +1,29 @@
+{
+  "title": "BeatMind",
+  "status": "live",
+  "started": "2026-07",
+  "summary": "A music workspace that separates a song, understands its structure, lets people rearrange it, and survives failed workers.",
+  "whatItIs": [
+    "BeatMind is a browser-based music workspace for separating a track into stems, reading its musical structure, arranging sections, mixing the result, and rendering a new version.",
+    "The visible editor is only half the product. Under it is a long-running pipeline built to keep its state honest when remote workers fail or return late."
+  ],
+  "problem": [
+    "Audio generation jobs do not finish inside a normal request. Separation, analysis, arrangement, and rendering each have different runtimes and failure modes, so a single loading screen quickly becomes a lie.",
+    "The hard problem was deciding which system owns each stage, how retries remain idempotent, and what the person sees after a refresh or interrupted worker."
+  ],
+  "architecture": {
+    "decision": "Treat every expensive stage as durable work with its own state, attempt identity, and recovery path.",
+    "paragraphs": [
+      "The web application owns projects and user-facing state. Independently deployed Python services own generation, separation, analysis, and rendering.",
+      "Attempt tokens fence late callbacks, operation locks stop duplicate expensive work, and the UI reveals completed layers instead of inventing cosmetic progress."
+    ]
+  },
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "Python",
+    "PostgreSQL",
+    "Modal",
+    "Cloudflare R2"
+  ]
+}

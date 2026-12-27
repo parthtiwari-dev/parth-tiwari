@@ -1,0 +1,85 @@
+/* /work/… */
+.project {
+  background: linear-gradient(#0b1838, #0d1530);
+  padding: clamp(120px, 17vh, 180px) 0 40px;
+}
+.project .wrap > * {
+  max-width: 36em;
+}
+.project .lit {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+  margin-bottom: 34px;
+}
+.project h1 {
+  font: 400 clamp(52px, 7vw, 112px)/1 var(--title);
+  letter-spacing: -0.018em;
+  max-width: none;
+}
+.project .lead {
+  font: 400 clamp(23px, 2.2vw, 32px)/1.38 var(--title);
+  margin-top: 0.7em;
+  max-width: 24em;
+}
+.project h2 {
+  font: 400 clamp(25px, 2.2vw, 32px)/1.15 var(--title);
+  margin: 54px 0 10px;
+}
+.project p {
+  font-size: 19px;
+  line-height: 1.5;
+}
+.project p + p {
+  margin-top: 0.7em;
+}
+.project .shot {
+  display: block;
+  width: min(100%, 680px);
+  max-width: 680px;
+  height: auto;
+  border-radius: 10px;
+  margin-top: 40px;
+}
+.project .proof {
+  font: 400 clamp(34px, 3.6vw, 54px)/1.1 var(--title);
+  margin-top: 46px;
+}
+.project .fine {
+  color: #c9d6f5;
+  font-size: 17px;
+}
+.project .go,
+.project .on {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-weight: 700;
+  margin-top: 28px;
+}
+.project .on {
+  gap: 14px 30px;
+  margin-top: 80px;
+  font-weight: 600;
+}
+.project .go a {
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  background: #fff;
+  color: var(--ink);
+}
+.project .go a + a {
+  background: none;
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+}
+.project .on a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-underline-offset: 5px;
+}

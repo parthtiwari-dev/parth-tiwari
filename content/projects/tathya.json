@@ -1,0 +1,28 @@
+{
+  "title": "Tathya",
+  "status": "in-progress",
+  "started": "2026-07",
+  "summary": "A sourced public record that groups what institutions and publishers said without turning the system into a judge.",
+  "whatItIs": [
+    "Tathya collects material from official and editorial sources and organises it into cited case files.",
+    "The reader can inspect the source trail instead of receiving a synthetic truth score."
+  ],
+  "problem": [
+    "Summarisation systems are rewarded for collapsing disagreement into one answer. Political records often need the opposite: sources kept distinct, dates preserved, and uncertainty left visible.",
+    "The product has to remain useful without silently ranking publishers or manufacturing a verdict."
+  ],
+  "architecture": {
+    "decision": "Make the source and claim graph the product, and remove verdict generation from the contract.",
+    "paragraphs": [
+      "Collectors normalise source material into records, claims link back to citations, and case files group related evidence.",
+      "Conflicting sources coexist. The interface can organise and quote them, but the final conclusion belongs to the reader."
+    ]
+  },
+  "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "source ingestion",
+    "citation graph"
+  ]
+}

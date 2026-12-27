@@ -1,0 +1,34 @@
+{
+  "title": "Vivid",
+  "status": "live",
+  "started": "2026-07",
+  "summary": "A script-to-storyboard system that plans a scene as a sequence and tries to keep the same people recognisable from shot to shot.",
+  "whatItIs": [
+    "Vivid turns a written idea, scene, or screenplay into an ordered sequence of generated photographs. A planner establishes the world, cast, camera language, and continuity before the image worker renders each shot.",
+    "The product has three entry points: one-off image generation, a planned scene of two to six shots, and a longer script broken into scenes. Every sequence can be reviewed, regenerated shot by shot, edited with language, colour-graded, and exported.",
+    "Continuity is the product. A beautiful isolated frame is not a successful result if the next frame loses the person, invents another actor, or repeats the previous pose."
+  ],
+  "problem": [
+    "Image generators are good at making one persuasive frame. A storyboard asks for something harder: the same people, world, light, and visual intent across a sequence while every shot still moves the story forward.",
+    "References can preserve identity and still damage the result. A previous frame may drag its pose and composition forward, a single anchor may omit a second character, and a faster model may improve aggregate scores while creating an obvious duplicate person.",
+    "The engineering problem is therefore not generation alone. It is planning, reference binding, measurable evaluation, human review, GPU economics, and a release rule that can reject an attractive speedup."
+  ],
+  "architecture": {
+    "decision": "Keep one generation engine, make continuity explicit in the plan, and require evidence before a new profile can become production.",
+    "paragraphs": [
+      "A React and Vite browser app calls thin FastAPI routes on Modal. A Groq planner writes a world bible, character bible, structured shots, and continuity notes. One bounded L40S worker loads the FLUX.2 pipeline and generates each shot serially.",
+      "Evaluation records identity, prompt adherence, realism, creativity, time, cost, and provenance. Automated scores narrow the search; a human visual gate still decides whether duplicated people, missing cast, pose copying, or broken hands make a result unshippable."
+    ]
+  },
+  "stack": [
+    "React",
+    "Vite",
+    "Python",
+    "FastAPI",
+    "PyTorch",
+    "FLUX.2",
+    "Groq",
+    "Modal",
+    "ArcFace"
+  ]
+}

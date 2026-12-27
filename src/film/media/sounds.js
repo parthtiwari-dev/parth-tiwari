@@ -1,0 +1,28 @@
+// Written by scripts/list-media.mjs. Do not edit by hand.
+const sounds = {
+  bonk: new URL('../../assets/sound/bonk.mp3', import.meta.url).href,
+  buckle: new URL('../../assets/sound/buckle.mp3', import.meta.url).href,
+  crash: new URL('../../assets/sound/crash.mp3', import.meta.url).href,
+  ding: new URL('../../assets/sound/ding.mp3', import.meta.url).href,
+  edm: new URL('../../assets/sound/edm.mp3', import.meta.url).href,
+  engine: new URL('../../assets/sound/engine.mp3', import.meta.url).href,
+  engineTunnel: new URL('../../assets/sound/engineTunnel.mp3', import.meta.url).href,
+  heart: new URL('../../assets/sound/heart.mp3', import.meta.url).href,
+  loop: new URL('../../assets/sound/loop.mp3', import.meta.url).href,
+  lullaby: new URL('../../assets/sound/lullaby.mp3', import.meta.url).href,
+  morning: new URL('../../assets/sound/morning.mp3', import.meta.url).href,
+  no: new URL('../../assets/sound/no.mp3', import.meta.url).href,
+  pBass: new URL('../../assets/sound/pBass.mp3', import.meta.url).href,
+  pDrums: new URL('../../assets/sound/pDrums.mp3', import.meta.url).href,
+  pRest: new URL('../../assets/sound/pRest.mp3', import.meta.url).href,
+  pVocals: new URL('../../assets/sound/pVocals.mp3', import.meta.url).href,
+  plop: new URL('../../assets/sound/plop.mp3', import.meta.url).href,
+  splash: new URL('../../assets/sound/splash.mp3', import.meta.url).href,
+  stop: new URL('../../assets/sound/stop.mp3', import.meta.url).href,
+  thaw: new URL('../../assets/sound/thaw.mp3', import.meta.url).href,
+  traffic: new URL('../../assets/sound/traffic.mp3', import.meta.url).href,
+  visor: new URL('../../assets/sound/visor.mp3', import.meta.url).href,
+  whip: new URL('../../assets/sound/whip.mp3', import.meta.url).href,
+  wind: new URL('../../assets/sound/wind.mp3', import.meta.url).href,
+};
+export default sounds;

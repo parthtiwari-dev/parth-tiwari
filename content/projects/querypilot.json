@@ -1,0 +1,29 @@
+{
+  "title": "QueryPilot",
+  "status": "shipped",
+  "started": "2026-02",
+  "summary": "A natural-language-to-SQL API that retrieves schema context, validates generated SQL, and gives failed queries one bounded correction loop.",
+  "whatItIs": [
+    "QueryPilot lets a person ask a PostgreSQL question in plain language and inspect the SQL that ran.",
+    "It links the question to relevant schema, generates SQL, checks it, executes read-only, and retries with the failure reason when needed."
+  ],
+  "problem": [
+    "Text-to-SQL can produce valid-looking queries that reference the wrong table, expose sensitive intent, or fail only when the database plans them.",
+    "A reliable system needs bounded correction and an honest definition of what its benchmark actually measures."
+  ],
+  "architecture": {
+    "decision": "Return database and critic failures as structured correction context, with a fixed attempt limit.",
+    "paragraphs": [
+      "A schema linker narrows the context, the generator writes SQL, and the critic applies static and safety checks before read-only execution.",
+      "Execution failures can re-enter one correction path. The evaluation records execution success, not semantic correctness of the business answer."
+    ]
+  },
+  "stack": [
+    "Python",
+    "FastAPI",
+    "LangGraph",
+    "PostgreSQL",
+    "ChromaDB",
+    "Docker"
+  ]
+}

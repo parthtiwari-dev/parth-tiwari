@@ -1,0 +1,105 @@
+.card {
+  border: 0;
+  padding: 0;
+  max-width: 100vw;
+  margin: auto 0 auto auto;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  width: min(520px, 100vw);
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.card::backdrop {
+  background: rgba(6, 14, 40, 0.45);
+}
+.card[open] {
+  animation: slide 0.38s var(--out);
+}
+@keyframes slide {
+  from {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+}
+.card > div {
+  padding: 28px 32px 40px;
+}
+.card h2 {
+  font: 400 clamp(48px, 5.2vw, 68px)/1 var(--title);
+  letter-spacing: -0.018em;
+  margin: 34px 0 14px;
+}
+.card h3 {
+  font-weight: 700;
+  font-size: 17px;
+  margin: 22px 0 2px;
+}
+.card p {
+  font-size: 19px;
+  line-height: 1.4;
+}
+.card img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-top: 18px;
+  display: block;
+}
+.card .proof {
+  font: 400 34px/1.1 var(--title);
+  margin-top: 24px;
+}
+.card .note {
+  font: 400 16px/1.4 Anek;
+  color: #4b5470;
+  margin: 4px 0 0;
+  max-width: none;
+}
+.card .go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+  font-weight: 700;
+}
+.card .go a {
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+}
+.card .go a + a {
+  background: none;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.x {
+  position: absolute;
+  right: 20px;
+  top: 18px;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0 12px;
+  z-index: 2;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .card {
+    width: 100vw;
+    height: 84dvh;
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+  }
+  @keyframes slide {
+    from {
+      transform: translateY(80px);
+      opacity: 0;
+    }
+  }
+  .card > div {
+    padding: 22px 20px 36px;
+  }
+}

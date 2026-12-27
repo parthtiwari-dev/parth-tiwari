@@ -1,0 +1,64 @@
+/* Colours, sizes and the few rules every page shares. */
+:root {
+  --ink: #0b1020;
+  --night: #0b1838;
+  --sun: #ffb21a;
+  --paper: #fffaf0;
+  --pad: clamp(16px, 2.6vw, 40px);
+  --title: Tiro, TiroK, Georgia, serif;
+  --spring: cubic-bezier(0.2, 1.25, 0.35, 1);
+  --out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  background: var(--night);
+  color: #fff;
+  font:
+    400 17px/1.45 Anek,
+    system-ui,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  overflow-x: hidden;
+}
+a {
+  color: inherit;
+}
+/* A right click or long press lands on what is under a picture, so there is no menu to save it. */
+img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.skip {
+  position: fixed;
+  left: var(--pad);
+  top: -80px;
+  z-index: 20;
+  background: #fff;
+  color: var(--ink);
+  padding: 12px 18px;
+  border-radius: 10px;
+}
+.skip:focus {
+  top: 12px;
+}

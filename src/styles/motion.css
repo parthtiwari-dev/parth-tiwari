@@ -1,0 +1,14 @@
+/* Visitors who asked their device for less motion. Must stay last. */
+@media (prefers-reduced-motion: reduce) {
+  .msg,
+  .intro,
+  .goon,
+  .phone,
+  .wave i,
+  .who b,
+  .card[open],
+  .load {
+    transition: none !important;
+    animation: none !important;
+  }
+}

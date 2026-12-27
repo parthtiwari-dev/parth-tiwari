@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://parth-tiwari-1.vercel.app/sitemap.xml

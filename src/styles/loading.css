@@ -1,0 +1,52 @@
+/* The sunrise while the paintings load. */
+.load {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  background: #070b1c;
+  transition:
+    opacity 0.55s var(--out) 0.12s,
+    visibility 0s 0.7s;
+}
+.load i {
+  position: absolute;
+  inset: 0;
+  opacity: var(--p, 0);
+  background: linear-gradient(#2f7be6 0, #7fb8f5 48%, #ffd9a6 76%, #ff9d52 100%);
+}
+.load i::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 150vmax;
+  height: 150vmax;
+  border-radius: 50%;
+  transform: translate(-50%, calc(100% - var(--p, 0) * 46%));
+  background: radial-gradient(
+    closest-side,
+    #fff7e0 0 9%,
+    rgba(255, 214, 130, 0.85) 13%,
+    rgba(255, 170, 80, 0.35) 34%,
+    transparent 66%
+  );
+}
+.load b {
+  position: absolute;
+  left: var(--pad);
+  bottom: 0.02em;
+  font: 400 clamp(130px, 28vw, 380px)/0.86 var(--title);
+  letter-spacing: -0.018em;
+  font-variant-numeric: tabular-nums;
+}
+.load span {
+  position: absolute;
+  right: var(--pad);
+  bottom: calc(var(--pad) + 4px);
+  font-weight: 500;
+}
+.load.done {
+  opacity: 0;
+  visibility: hidden;
+}

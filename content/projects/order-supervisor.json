@@ -1,0 +1,29 @@
+{
+  "title": "Order Supervisor",
+  "status": "shipped",
+  "started": "2026-05",
+  "summary": "A durable order workflow where the model can propose actions but never becomes the source of truth for the order lifecycle.",
+  "whatItIs": [
+    "Order Supervisor handles customer conversations around long-running orders while Temporal keeps authoritative lifecycle state.",
+    "The model proposes from a small allowlist; deterministic workflow code validates and records the action."
+  ],
+  "problem": [
+    "An order may wait for hours or days, receive messages out of sequence, and resume after a process restarts.",
+    "Putting lifecycle authority inside a chat loop makes retries, audit history, and duplicate actions unsafe."
+  ],
+  "architecture": {
+    "decision": "Use one durable workflow per order and keep model reasoning advisory.",
+    "paragraphs": [
+      "Signals and timers wake the workflow. Activities read state, request a model proposal, validate it against an allowlist, and append the result to the event log.",
+      "A person does not approve every step. What the workflow guarantees is that the model never changes an order by itself."
+    ]
+  },
+  "stack": [
+    "Temporal",
+    "FastAPI",
+    "Next.js",
+    "PostgreSQL",
+    "OpenAI API",
+    "Groq"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "UPI Fraud Engine",
+  "status": "shipped",
+  "started": "2026-01",
+  "summary": "A real-time fraud scoring system evaluated at a fixed alert budget instead of optimising a model metric in isolation.",
+  "whatItIs": [
+    "The UPI Fraud Engine scores transactions and turns the highest-risk fraction into alerts.",
+    "The operating point is constrained by an alert budget, so precision and recall are reported at the threshold the team could actually review."
+  ],
+  "problem": [
+    "Fraud datasets are imbalanced, and a strong ROC-AUC can still produce an unusable queue.",
+    "The model, temporal features, threshold, and replay all need separate evidence so an offline score is not mistaken for operational performance."
+  ],
+  "architecture": {
+    "decision": "Choose and evaluate the threshold under an explicit alert budget, then replay it across time.",
+    "paragraphs": [
+      "The pipeline builds temporal and behavioural features, trains the model, freezes production artifacts, and scores transactions through an API.",
+      "A separate replay measures the chosen operating point across consecutive days. Its result is never merged with the held-out test result."
+    ]
+  },
+  "stack": [
+    "Python",
+    "XGBoost",
+    "FastAPI",
+    "feature engineering",
+    "backtesting"
+  ]
+}

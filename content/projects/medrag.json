@@ -1,0 +1,29 @@
+{
+  "title": "MedRAG",
+  "status": "shipped",
+  "started": "2026-01",
+  "summary": "A drug-information retrieval system designed to cite the evidence it has and refuse questions it cannot support.",
+  "whatItIs": [
+    "MedRAG retrieves from a bounded collection of FDA and NICE drug documents and writes an answer with citations.",
+    "When the retrieved evidence does not support the question, the system is designed to stop instead of filling the gap."
+  ],
+  "problem": [
+    "Medical language makes a fluent unsupported answer more dangerous, not more useful.",
+    "The system needed a retrieval and refusal contract that could be evaluated separately from how confident the prose sounded."
+  ],
+  "architecture": {
+    "decision": "Make evidence sufficiency a gate before generation, and keep the cited source beside every supported answer.",
+    "paragraphs": [
+      "The pipeline combines lexical and semantic retrieval over a bounded corpus, reranks evidence, and produces cited answers only when the evidence clears the gate.",
+      "Evaluation records faithfulness, relevance, context precision, and refusals as separate outcomes."
+    ]
+  },
+  "stack": [
+    "Python",
+    "FastAPI",
+    "RAGAS",
+    "ChromaDB",
+    "BM25",
+    "Streamlit"
+  ]
+}

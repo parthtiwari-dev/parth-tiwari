@@ -1,0 +1,6 @@
+node_modules
+.next
+public
+src/film/data
+content
+package-lock.json

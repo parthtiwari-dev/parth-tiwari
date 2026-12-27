@@ -1,0 +1,20 @@
+/* Fonts live in public/fonts. The film also paints with them, so their names must stay simple. */
+@font-face {
+  font-family: Anek;
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url(/fonts/anek-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: Tiro;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/tiro-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: TiroK;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/tiro-kannada.woff2) format('woff2');
+}
