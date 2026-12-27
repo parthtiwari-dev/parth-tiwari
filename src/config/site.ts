@@ -1,7 +1,7 @@
 /** Everything that names or addresses the site. Change the domain here and nowhere else. */
 export const SITE = {
-  // Not parth-tiwari.vercel.app: that address belongs to somebody else.
-  url: 'https://parth-tiwari-1.vercel.app',
+  // With www: parthtiwari.com redirects to it.
+  url: 'https://www.parthtiwari.com',
   name: 'Parth Tiwari',
   role: 'AI engineer',
   city: 'Bengaluru',

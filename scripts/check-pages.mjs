@@ -3,6 +3,7 @@
 import { DESKTOP, PHONE, openBrowser, option } from './browser.mjs';
 
 const url = option('url', 'http://localhost:3000').replace(/\/$/, '');
+const HOME = 'https://www.parthtiwari.com';
 let bad = 0;
 const ok = (name, good, more = '') => {
   if (!good) bad++;
@@ -30,7 +31,7 @@ for (const path of pages) {
     r.status === 200 &&
     (html.match(/<h1/g) || []).length === 1 &&
     /name="description" content="[^"]{20,}/.test(html) &&
-    canonical?.endsWith(path === '/' ? 'vercel.app' : path) &&
+    canonical?.endsWith(path === '/' ? HOME : path) &&
     /property="og:image"/.test(html) &&
     data &&
     !html.includes('—');

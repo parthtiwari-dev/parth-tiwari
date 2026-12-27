@@ -1,6 +1,6 @@
 # On my way
 
-The website of [Parth Tiwari](https://parth-tiwari-1.vercel.app), AI engineer in Bengaluru.
+The website of [Parth Tiwari](https://www.parthtiwari.com), AI engineer in Bengaluru.
 
 It is a short painted film you scroll: one day in Bangalore, one bug, one launch at midnight. Under the film is everything Parth builds. The day is made up. The bugs, the fixes and the numbers are real.
 

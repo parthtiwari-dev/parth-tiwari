@@ -8,7 +8,6 @@
 
 ## Later
 
-- An own domain. Change `src/config/site.ts` and the Vercel project.
 - Longer facts for Arrivo, Unfold, Tabla Tuner, KajuPilot and the Traffic predictor.
 - A sharing picture for each project.
 - Questions people ask about Parth, answered on the page.
