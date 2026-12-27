@@ -5,7 +5,8 @@ Parth decides. The AI builds, checks and says honestly what it did not check. Th
 ## The site today
 
 - Live at www.parthtiwari.com since 27 December 2026. A push to `main` goes live in about half a minute.
-- Work on the branch `on-my-way`, test it, then push it to `main`.
+- `main` is the only lasting branch. Make a short one for each piece of work, test it, merge it, delete it.
+- Add files by name, never everything at once: this repository is public. Private notes live outside it.
 - Next.js 16, React 19, TypeScript. Everything is static. No client-side libraries besides React.
 - The first site, Paper and Worlds, was made with Astro. It ends at commit `635f271`.
 

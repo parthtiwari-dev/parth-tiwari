@@ -41,7 +41,7 @@ The film and React talk in one direction each: the film sends an `open-project` 
 
 ## Add or change a painting
 
-Put the `.webp` in `src/assets/paintings`, keep its size in `src/film/data/manifest.json`, run `npm run media`. The large originals and the tools that cut them live in a private archive.
+Put the `.webp` in `src/assets/paintings`, keep its size in `src/film/data/manifest.json`, run `npm run media`. The tools that cut them are in Parth's private notes.
 
 ## Settings
 
