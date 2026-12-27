@@ -6,15 +6,15 @@ export const SITE = {
   role: 'AI engineer',
   city: 'Bengaluru',
   line: 'I build things for fun, for money, and out of laziness.',
-  title: 'Parth Tiwari, AI engineer in Bengaluru',
+  title: 'Parth Tiwari | AI Engineer and Full-Stack Developer in Bengaluru',
   description:
-    'Parth Tiwari is an AI engineer in Bengaluru who builds whole products, like BeatMind, Vivid and Arrivo, and wants a full-time job with one team.',
+    'Parth Tiwari is an AI engineer and full-stack developer in Bengaluru. Built BeatMind alone in 24 days. Open to a full-time job with one team.',
 } as const;
 
 export const LINKS = {
   call: 'https://cal.com/parth-tiwari',
   whatsapp: 'https://wa.me/917000181882',
-  linkedin: 'https://linkedin.com/in/parth-tiwar1',
+  linkedin: 'https://www.linkedin.com/in/parth-tiwar1',
   github: 'https://github.com/parthtiwari-dev',
   // Parth's shared file in Google Drive. "Manage versions" there updates it for everyone; no copy lives in this repository.
   resume: 'https://drive.google.com/file/d/1HAKhm3y962sfgct2PYMKgQmlUd8NAXRR/view',

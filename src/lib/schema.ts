@@ -11,7 +11,8 @@ const person = {
   name: SITE.name,
   url: SITE.url,
   image: `${SITE.url}${SHARE_PICTURE.url}`,
-  jobTitle: 'AI engineer',
+  alternateName: ['parthtiwari', 'parthtiwari-dev'],
+  jobTitle: ['AI engineer', 'Full-stack developer'],
   description: SITE.description,
   address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
   sameAs: [LINKS.linkedin, LINKS.github],
@@ -38,6 +39,7 @@ export const homeSchema = {
       '@id': `${SITE.url}/#site`,
       url: SITE.url,
       name: SITE.name,
+      alternateName: ['parthtiwari.com'],
       inLanguage: 'en',
       author: { '@id': ME },
     },
@@ -52,6 +54,14 @@ export const homeSchema = {
         url: `${SITE.url}/work/${p.slug}`,
       })),
     },
+  ],
+};
+
+export const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person,
+    { '@type': 'ProfilePage', url: `${SITE.url}/about`, name: `About ${SITE.name}`, mainEntity: { '@id': ME } },
   ],
 };
 

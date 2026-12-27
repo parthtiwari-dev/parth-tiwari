@@ -3,5 +3,9 @@ import { SITE } from '@/config/site';
 import { PROJECTS } from '@/data/projects';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: SITE.url }, ...PROJECTS.map((p) => ({ url: `${SITE.url}/work/${p.slug}` }))];
+  return [
+    { url: SITE.url },
+    { url: `${SITE.url}/about` },
+    ...PROJECTS.map((p) => ({ url: `${SITE.url}/work/${p.slug}` })),
+  ];
 }

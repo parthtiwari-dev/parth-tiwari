@@ -29,8 +29,7 @@ const nextConfig: NextConfig = {
       to('/work/:slug/world', '/work/:slug'),
       to('/work/secondself', '/work/unfold'),
       to('/work/spur-chat', '/#work'),
-      to('/about', '/#work'),
-      to('/hire', '/#work'),
+      to('/hire', '/about'),
       to('/notes', '/#work'),
       // Not permanent: browsers would remember it even if the resume moved.
       { source: '/resume/:file*', destination: LINKS.resume, permanent: false },

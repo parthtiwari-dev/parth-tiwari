@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import tall from '@/assets/windows/street-tall.webp';
 import wide from '@/assets/windows/street-wide.webp';
+import Link from 'next/link';
 import { LINKS, contactEmail } from '@/config/site';
 
 /** The quiet street under the house: how to reach Parth. */
@@ -15,6 +16,7 @@ export function Footer() {
           <a className="call" href={LINKS.call}>
             Book a call
           </a>
+          <Link href="/about">About</Link>
           <a href={LINKS.whatsapp}>WhatsApp</a>
           <a href={LINKS.linkedin}>LinkedIn</a>
           {email && <a href={`mailto:${email}`}>Email</a>}

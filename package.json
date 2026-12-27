@@ -16,6 +16,7 @@
     "types": "next typegen && tsc --noEmit",
     "check": "node scripts/check-film.mjs",
     "check:pages": "node scripts/check-pages.mjs",
+    "tell": "node scripts/tell-search.mjs",
     "check:edges": "node scripts/check-edges.mjs",
     "shots": "node scripts/screenshots.mjs"
   },

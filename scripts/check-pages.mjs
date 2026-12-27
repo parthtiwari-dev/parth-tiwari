@@ -13,7 +13,7 @@ const get = (path) => fetch(url + path, { redirect: 'manual' });
 
 const map = await (await get('/sitemap.xml')).text();
 const pages = [...map.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || '/');
-ok('the sitemap lists every page', pages.length === 14, pages.length);
+ok('the sitemap lists every page', pages.length === 15, pages.length);
 const titles = new Set();
 for (const path of pages) {
   const r = await get(path),
@@ -41,7 +41,7 @@ ok('every title is different', titles.size === pages.length);
 for (const [from, to] of [
   ['/work', '/#work'],
   ['/work/medrag/world', '/work/medrag'],
-  ['/about', '/#work'],
+  ['/hire', '/about'],
 ]) {
   const r = await get(from);
   ok(`old link ${from}`, r.status === 308 && r.headers.get('location')?.endsWith(to), r.headers.get('location'));
