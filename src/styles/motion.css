@@ -12,3 +12,24 @@
     animation: none !important;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .room *,
+  .room *::before,
+  .room *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  /* These are empty until they move, so show them finished. */
+  .race i {
+    transform: none;
+  }
+  .race .won i {
+    transform: scaleX(0.36);
+  }
+  .route-line[data-who='gpu'] i {
+    left: calc(50% - 15px);
+  }
+  .route-line[data-who='browser'] i {
+    left: calc(83.4% - 15px);
+  }
+}

@@ -1,15 +1,15 @@
 'use client';
 
-import Image from 'next/image';
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { PROJECTS } from '@/data/projects';
+import { Room } from './Room';
 
 export const OPEN_PROJECT = 'open-project';
 
 /**
- * The side panel. Anything with data-project="id" opens it, and so does the film, through an OPEN_PROJECT event.
- * Without JavaScript, or with ctrl or cmd held, the same links lead to the project's own page.
+ * The side panel: the only place a visitor reads about a project.
+ * Anything with data-project="id" opens it, and so does the film, through an OPEN_PROJECT event.
+ * Without JavaScript the same links lead to /work/slug, which search engines read too.
  */
 export function ProjectPanel() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -41,41 +41,18 @@ export function ProjectPanel() {
 
   const close = () => dialog.current?.close();
   return (
-    <dialog className="card" ref={dialog} aria-label={p?.name} onClick={(e) => e.target === e.currentTarget && close()}>
+    <dialog
+      className="card"
+      ref={dialog}
+      aria-label={p?.name}
+      style={{ background: p?.wall }}
+      onClose={() => setId(null)}
+      onClick={(e) => e.target === e.currentTarget && close()}
+    >
       <button className="x" type="button" onClick={close}>
         Close
       </button>
-      {p && (
-        <div>
-          <h2>{p.name}</h2>
-          <p>{p.line}</p>
-          {p.picture && <Image src={p.picture.src} alt={p.picture.alt} sizes="520px" draggable={false} />}
-          {p.broke && (
-            <>
-              <h3>What broke</h3>
-              <p>{p.broke}</p>
-              <h3>What I did</h3>
-              <p>{p.fixed}</p>
-            </>
-          )}
-          {p.proof && (
-            <>
-              <p className="proof">{p.proof}</p>
-              <p className="note">{p.proofNote}</p>
-            </>
-          )}
-          <p className="go">
-            {p.links.map((l) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noopener">
-                {l.label}
-              </a>
-            ))}
-            <Link href={`/work/${p.slug}`} onClick={close}>
-              Read more
-            </Link>
-          </p>
-        </div>
-      )}
+      {p && <Room key={p.id} p={p} />}
     </dialog>
   );
 }

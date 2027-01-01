@@ -109,7 +109,7 @@ await Promise.all([
       window.AudioContext = class extends Real {
         constructor() {
           super();
-          window.__audio = this;
+          window.__audio ||= this;
         }
       };
     });
@@ -121,6 +121,14 @@ await Promise.all([
     ok('sound: silent below the film', await wait(p, () => window.__audio.state === 'suspended', 8000));
     await p.evaluate(() => scrollTo(0, 500));
     ok('sound: back with the film', await wait(p, () => window.__audio.state === 'running', 8000));
+    await p.evaluate(() => dispatchEvent(new CustomEvent('open-project', { detail: 'beatmind' })));
+    await p.locator('.song-play').click();
+    ok(
+      "sound: the film is silent while a project's song plays",
+      await wait(p, () => window.__audio.state === 'suspended', 8000),
+    );
+    await p.locator('dialog .x').click();
+    ok('sound: closing the panel gives it back', await wait(p, () => window.__audio.state === 'running', 8000));
   }),
 ]);
 await visit('less motion', { ...DESKTOP, reducedMotion: 'reduce' }, async (p) => {

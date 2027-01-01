@@ -102,9 +102,29 @@ try {
         .textContent()
         .then((t) => t === 'MedRAG'),
     );
-    await p.locator('dialog .go a', { hasText: 'Read more' }).click();
-    await p.waitForURL('**/work/medrag');
-    ok(`${name}: it leads to the project page`, (await p.locator('h1:visible').textContent()) === 'MedRAG');
+    const rooms = await p.evaluate(async () => {
+      const wrong = [];
+      for (const a of document.querySelectorAll('#work [data-project]')) {
+        dispatchEvent(new CustomEvent('open-project', { detail: a.dataset.project }));
+        const d = document.querySelector('dialog');
+        const name = a.querySelector('b').textContent;
+        // The last room stays until the next one is ready.
+        for (let i = 0; i < 60 && !(d.querySelector('h2')?.textContent === name && d.querySelector('.honest')); i++)
+          await new Promise((r) => setTimeout(r, 50));
+        if (
+          d.querySelector('h2')?.textContent !== name ||
+          !d.querySelector('.honest') ||
+          d.querySelectorAll('.beat').length < 3 ||
+          d.scrollWidth > d.clientWidth ||
+          d.querySelector(`a[href="${a.getAttribute('href')}"]`)
+        )
+          wrong.push(a.dataset.project);
+      }
+      return wrong;
+    });
+    ok(`${name}: every window opens its own room, and none links to its page`, !rooms.length, rooms.join(' '));
+    await p.goto(`${url}/work/medrag`);
+    ok(`${name}: the page search engines read`, (await p.locator('h1:visible').textContent()) === 'MedRAG');
     ok(
       `${name}: nothing sticks out sideways`,
       await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
@@ -116,6 +136,38 @@ try {
       { timeout: 40000 },
     );
     ok(`${name}: going back starts the film again`, true);
+    await p.evaluate(() => __omw.play(false));
+    await p.evaluate(() => dispatchEvent(new CustomEvent('open-project', { detail: 'beatmind' })));
+    const song = p.locator('dialog .song');
+    await song.locator('.song-play').click();
+    await p.locator('dialog .song[data-state=on]').waitFor({ timeout: 20000 });
+    await song.locator('.song-part').first().click();
+    await p.waitForTimeout(700);
+    ok(
+      `${name}: BeatMind's song plays and a part switches off`,
+      await song.evaluate(
+        (s) =>
+          parseFloat(s.style.getPropertyValue('--at')) > 0.5 && s.querySelectorAll('[aria-pressed=false]').length === 1,
+      ),
+    );
+    await p.locator('dialog').evaluate((d) => d.scrollTo(0, d.scrollHeight));
+    await p.locator('dialog .x').click();
+    ok(
+      `${name}: Close is in reach at the end of a story, and ends the song`,
+      await p
+        .waitForFunction(
+          () =>
+            !document.querySelector('dialog[open]') &&
+            !document.querySelector('.song') &&
+            !('listening' in document.documentElement.dataset),
+          null,
+          { timeout: 2000 },
+        )
+        .then(
+          () => true,
+          () => false,
+        ),
+    );
     ok(`${name}: no errors`, !err.length, err.join(' | ').slice(0, 300));
     await p.close();
   }

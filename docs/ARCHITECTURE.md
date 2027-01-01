@@ -22,6 +22,14 @@ film/script.js                  every word inside the film
 
 The film and React talk in one direction each: the film sends an `open-project` event, and asks `panelOpen()` whether to wait.
 
+## Project stories
+
+`src/components/stories` holds one component per project, and `index.tsx` lists them by id. Each is loaded only when its window is opened. `Room.tsx` puts the painting, the three facts, the story and the next window together. `parts.tsx` has the shared pieces: `Beat`, `Plate`, `Struck`, `Pick`, `Nerds`, `Honest`.
+
+**The side panel is the only place a visitor reads about a project.** `/work/slug` shows the same room for search engines and for sent links, but nothing on the site offers it. That is Parth's decision.
+
+`SongPlayer.tsx` plays the four parts of the film's song with their real levels. While it plays it sets `data-listening` on the page, and the film rests its own sound.
+
 ## How the film works
 
 - One second of film is 92 pixels of page. Scrolling is time.

@@ -6,7 +6,7 @@ import { PROJECTS, REASONS } from '@/data/projects';
 export async function GET() {
   const groups = REASONS.map((why) => {
     const items = PROJECTS.filter((p) => p.why === why).map((p) => {
-      const more = [factsOf(p.slug)?.summary, p.proof && `${p.proof}. ${p.proofNote}`].filter(Boolean).join(' ');
+      const more = [factsOf(p.slug)?.summary, `${p.when}. ${p.now}.`].filter(Boolean).join(' ');
       return `- [${p.name}](${SITE.url}/work/${p.slug}): ${p.line} ${more}`.trimEnd();
     });
     return `## ${why}\n\n${items.join('\n')}`;

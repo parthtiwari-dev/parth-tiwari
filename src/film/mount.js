@@ -506,7 +506,7 @@ export function mountFilm({ root, names, callUrl, openProject, panelOpen }) {
       honk();
     put(bar, '.solid', scrollY > top0() + LENGTH * PPS + env.H * 0.8);
     const away = scrollY > top0() + LENGTH * PPS + env.H; // the film is off screen
-    sound?.rest(away);
+    sound?.rest(away || 'listening' in document.documentElement.dataset); // or a project's own song is playing
     if (away) return;
     let want = seek ?? Math.min(target(), limit);
     if (env.peel && seek === null) want = clamp(T, AT.mg + 1, AT.mg + 8);

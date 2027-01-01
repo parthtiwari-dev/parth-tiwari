@@ -28,6 +28,17 @@ The visitor is already working with Parth. At 7:00 AM they write: BeatMind launc
 - **Yellow means call me.** Only the call button and things that are yellow in life.
 - **Calm.** No light streams, no flips, no voices, no moving lips, no job hunting on screen.
 
+## The rooms
+
+Every project is a lit window. Click it and you step into the room behind it: the painting, then the wall in that room's own colour.
+
+- **The headlines alone tell the story.** Somebody who reads nothing else still knows what happened.
+- **Show what it does, don't describe it.** Each step has one picture, and the first one is something to play with. It uses the project's real numbers.
+- **Two short sentences** per step. A founder must understand all of it without knowing any technology.
+- **One box for engineers**, near the end, with the real reasons and the tools.
+- **Every room says what its project can't do.**
+- Each room has one wall colour and one bright colour, in `src/data/projects.ts`. Yellow stays for "call me".
+
 ## The look
 
 Painted, warm, just after rain. Parth always wears a black tee and blue baggy jeans, black shorts for the morning run, and drinks coffee, never tea. Traffic keeps left. The paintings are AI generated, directed, chosen and repaired by hand. Phones have their own paintings, not cropped ones.
